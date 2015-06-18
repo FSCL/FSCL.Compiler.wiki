@@ -103,6 +103,7 @@ A field/property access is compiled into an additional kernel parameter. The mat
 
 In case of constant values, OpenCL programmers often encode such values via _#define_. To obtain this behaviour in FSCL, we must mark the field/property with **ConstantDefine**.
 
+```
 	[<ContantDefine>]
 	let multiplier = 5
 		
@@ -110,6 +111,7 @@ In case of constant values, OpenCL programmers often encode such values via _#de
 	let vecAddMult(a:float32[], b:float32[], c:float32[], wi:WorkItemInfo) =
 		let gid = wi.GlobalID(0)
 		c.[gid] <- a.[gid] + multiplier * b.[gid]
+```
 		
 In this case the value associated to multiplier is computed at kernel-compilation time and the name _multiplier_ is introduced in the kernel code using [_clBuildProgram_	preprocessor directives](https://www.khronos.org/registry/cl/sdk/1.2/docs/man/xhtml/clBuildProgram.html).
 
