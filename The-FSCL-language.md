@@ -23,11 +23,11 @@ let vecAdd(a:float32[], b:float32[], c:float32[], wi:WorkItemInfo) =
 type KernelContainer() =
 	[<ReflectedDefinition;Kernel>]
 	member this.vecAdd(a:float32[], b:float32[], c:float32[], wi:WorkItemInfo) =
-		//Do something
+		// Do something
 	
 	[<ReflectedDefinition;Kernel>]
 	static member vecAdd(a:float32[], b:float32[], c:float32[], wi:WorkItemInfo) =
-		//Do something
+		// Do something
 ```
 			
 A lambda doesn't require particular solutions to mark it as a kernel. A lambda recognized as a kernel if it contains a parameter of type **WorkItemInfo**.
@@ -35,14 +35,14 @@ A lambda doesn't require particular solutions to mark it as a kernel. A lambda r
 ```F#
 // This is a kernel
 let vecAddKernel = <@ 
-					fun(a:float32[], b:float32[], c:float32[], wi:WorkItemInfo) =
-						//Do something
+					fun(a:float32[], b:float32[], c:float32[], wi:WorkItemInfo) ->
+						// Do something
 					@>
 	
 // This is not a kernel (no WorkItemInfo parameter)
 let vecAddNormal = <@ 
-					fun(a:float32[], b:float32[], c:float32[]) =
-						//Do something
+					fun(a:float32[], b:float32[], c:float32[]) ->
+						// Do something
 					@>
 ```
 				
