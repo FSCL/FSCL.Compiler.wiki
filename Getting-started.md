@@ -1,6 +1,6 @@
 At a glance, the FSCL Compiler generates OpenCL C99 kernel source code out of F# collection functions and F# **special** functions/methods/lambdas.
 
-### Hello FSCL (with collection functions)
+### Hello FSCL 
 
 At first, we must open some namespaces:
 
