@@ -103,7 +103,7 @@ A field/property access is compiled into an additional kernel parameter. The mat
 
 In case of constant values, OpenCL programmers often encode such values via _#define_. To obtain this behaviour in FSCL, we must mark the field/property with **ConstantDefine**.
 
-```
+```F#
 	[<ContantDefine>]
 	let multiplier = 5
 		
